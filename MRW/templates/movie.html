@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="movie-hero" style="background-image: url('{{ movie['poster_url'] }}');"></div>
+
+<div class="movie-page">
+
+    <div class="movie-layout">
+
+        <!-- LEFT: Poster -->
+        <div class="movie-left">
+            <img src="{{ movie['poster_url'] }}" class="poster-large">
+        </div>
+
+        <!-- RIGHT: Info -->
+        <div class="movie-right">
+
+            <h1 class="movie-title">{{ movie['title'] }}</h1>
+
+            {% if movie['year'] %}
+            <p class="movie-year">{{ movie['year'] }}</p>
+            {% endif %}
+
+            {% if movie['genre'] %}
+            <div class="genre-tags">
+                {% for g in movie['genre'].split(',') %}
+                    <span class="genre-tag">{{ g }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <hr class="divider">
+
+            <p class="movie-description">{{ movie['description'] }}</p>
+
+        </div>
+
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="reviews-section">
+        <h2>Reviews</h2>
+
+        {% if reviews %}
+            {% for r in reviews %}
+                <div class="review-card">
+                    <strong>{{ r['username'] }}</strong>
+                    <span class="rating">Rating: {{ r['rating'] }}/5</span>
+                    <p>{{ r['review_text'] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No reviews yet. Be the first to review this movie.</p>
+        {% endif %}
+    </div>
+
+    {% if session['username'] %}
+    <a href="/add?movie={{ movie['title'] }}">
+        <button class="add-review-btn">Add Review</button>
+    </a>
+    {% endif %}
+
+</div>
+
+{% endblock %}

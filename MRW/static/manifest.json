@@ -1,0 +1,51 @@
+{
+  "name": "Film Frenzy",
+  "short_name": "FF",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1abc9c",
+  "theme_color": "#fdfdfd",
+  "orientation": "landscape-primary",
+
+  "icons": [
+    {
+      "src": "icons/128x128.png",
+      "type": "image/png",
+      "sizes": "128x128",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/192x192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/384x384.png",
+      "type": "image/png",
+      "sizes": "384x384",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/512x512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/1024x1024.png",
+      "type": "image/png",
+      "sizes": "1024x1024",
+      "purpose": "any maskable"
+    }
+  ],
+
+  "screenshots": [
+    {
+      "src": "icons/desktop_screenshot.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "label": "Desktop view"
+    }
+  ]
+}

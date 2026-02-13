@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<p>Welcome to an interactive movie reviews website (aka. better than rotten tomatoes).  
+This website is dedicated to intelligent people who want to share their opinions about the movies they've watched.</p>
+
+{% if session['username'] %}
+<br>
+<p>Hello {{ session['username'] }}</p>
+{% endif %}
+
+</div>
+
+<br>
+
+<div class="movie-grid">
+    {% for movie in movies %}
+    <a href="/movie/{{ movie['title'] }}">
+        <img src="{{ movie['poster_url'] }}" class="poster">
+    </a>
+    {% endfor %}
+</div>
+
+{% endblock %}

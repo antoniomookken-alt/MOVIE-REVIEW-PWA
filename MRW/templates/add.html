@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add a Review</h2>
+
+<form action="/add" method="post">
+
+    <label for="movie_title">Movie Title:</label>
+    <input type="text" name="movie_title" id="movie_title" value="{{ movie_title }}" readonly>
+
+    <label for="review_text">Your Review:</label>
+    <textarea name="review_text" id="review_text" rows="4" required></textarea>
+
+    <label for="rating">Rating (1–5):</label>
+    <input type="number" name="rating" id="rating" min="1" max="5" required>
+
+    <input type="submit" value="Submit Review">
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+</form>
+{% endblock %}
